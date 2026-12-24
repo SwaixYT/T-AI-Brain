@@ -9,9 +9,10 @@ class Settings(BaseSettings):
     t_ai_api_key: str
     database_url: str = "sqlite:///./t_ai.db"
     redis_url: str = "redis://localhost:6379/0"
-    model_base_url: str = "https://api.openai.com/v1"
+    # Ollama's OpenAI-compatible endpoint; no model API key is required.
+    model_base_url: str = "http://127.0.0.1:11434/v1"
     model_api_key: str = ""
-    model_name: str = "gpt-4o-mini"
+    model_name: str = "qwen2.5:7b"
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
