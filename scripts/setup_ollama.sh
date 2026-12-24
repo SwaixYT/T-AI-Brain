@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MODEL="${MODEL_NAME:-qwen2.5:7b}"
+MODEL="${MODEL_NAME:-qwen2.5:1.5b}"
 
 if ! command -v ollama >/dev/null 2>&1; then
   echo "Installing Ollama..."
