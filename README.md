@@ -22,8 +22,8 @@ The default model provider is **Ollama**, running inside the Codespace. It does 
    bash scripts/setup_ollama.sh
    ```
 
-   This installs Ollama if needed, starts its local server, and downloads `qwen2.5:7b`. The model is stored in the Codespace's home directory, not in Git. The initial download is several gigabytes and can take a while.
-3. Copy `.env.example` to `.env` and set a strong private `T_AI_API_KEY`. Leave `MODEL_API_KEY` blank.
+   This installs Ollama if needed, starts its local server, and downloads `qwen2.5:1.5b`. The model is stored in the Codespace's home directory, not in Git.
+3. Copy `.env.example` to `.env` if you have not already done so. Set a strong private `T_AI_API_KEY` and leave `MODEL_API_KEY` blank. If you already have a `.env`, change its `MODEL_NAME` to `qwen2.5:1.5b`.
 4. Install Python dependencies:
 
    ```bash
@@ -51,8 +51,8 @@ The API docs are available at `/docs` on the forwarded API port.
 
 ### Model and resource notes
 
-- `qwen2.5:7b` is the initial 7B-class model choice. Ollama's default distribution is quantized; it is not a full-precision 7B download.
-- A 7B model may be slow or exceed practical memory limits on the default 2-core / 8-GB Codespace, especially while the API, worker, and Redis are also running. We must benchmark it rather than promise it will fit comfortably.
+- The current baseline is `qwen2.5:1.5b`, which has already been confirmed to generate a response in this Codespace.
+- The earlier `qwen2.5:7b` runner terminated unexpectedly in this environment. We can revisit a larger model after measuring available resources and testing alternatives.
 - The downloaded model remains in the Codespace's persistent home storage while that Codespace exists. Rebuilding or deleting the Codespace can require downloading it again.
 - Codespaces has usage quotas, idle timeouts, and lifetime limits. This is not guaranteed 24/7 hosting.
 - Do not commit model weights, `.env`, or API secrets to GitHub.
