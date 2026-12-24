@@ -1,7 +1,10 @@
-import asyncio
 import logging
 
+from redis import Redis
+from rq import Worker
+
 from app.agent import run_task
+from app.config import get_settings
 from app.database import SessionLocal, init_db
 from app.models import Task, TaskStatus
 
@@ -10,6 +13,7 @@ logger = logging.getLogger("t_ai.worker")
 
 
 def process_task(task_id: str) -> None:
+    """Run one queued task and persist its outcome."""
     init_db()
     db = SessionLocal()
     try:
@@ -26,6 +30,8 @@ def process_task(task_id: str) -> None:
         db.commit()
 
         try:
+            import asyncio
+
             result = asyncio.run(run_task(task.instruction))
             task = db.get(Task, task_id)
             if task is not None:
@@ -44,9 +50,7 @@ def process_task(task_id: str) -> None:
 
 
 if __name__ == "__main__":
-    from redis import Redis
-    from rq import Worker
-
     init_db()
-    connection = Redis.from_url(__import__("app.config", fromlist=["get_settings"]).get_settings().redis_url)
+    connection = Redis.from_url(get_settings().redis_url)
+    logger.info("T-AI worker listening on queue 't-ai-tasks'")
     Worker(["t-ai-tasks"], connection=connection).work()
